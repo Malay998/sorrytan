@@ -1,74 +1,426 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're no stranger to me ♡</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#ffe0e9,transparent 32%),radial-gradient(circle at 90% 85%,#ffedc9,transparent 30%),#fff9f4;color:#553d47;font-family:'DM Sans',sans-serif;overflow-x:hidden}
-main{width:min(760px,92%);margin:auto;padding:28px 0 55px}.top{display:flex;justify-content:space-between;align-items:center;color:#ad7184;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}.tag{border:1px solid #f0c6d1;border-radius:30px;padding:8px 12px;background:#fff9}
-.hero{text-align:center;padding:66px 8px 34px}.eyebrow{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:#a64d6b;font-weight:700}
-h1{font:700 clamp(2.8rem,9vw,5.4rem)/1.02 'Playfair Display',serif;letter-spacing:-.045em;color:#743b54;margin:18px 0}h1 em{font-style:normal;color:#ef7799}
-.sub{max-width:490px;margin:0 auto;color:#896d77;line-height:1.8;font-size:1rem}
-.egg{position:relative;display:block;width:126px;height:158px;margin:34px auto 12px;border:0;background:linear-gradient(145deg,#fff 0 48%,#f1e9df 49%);border-radius:52% 48% 48% 52%/58% 58% 42% 42%;box-shadow:0 15px 28px #9e526022,inset 0 0 0 2px #eadbd3;cursor:pointer;transition:.25s}
-.egg:hover{transform:translateY(-5px) rotate(-4deg)}.egg:before{content:"";position:absolute;left:0;right:0;top:49%;height:3px;background:#e8d5c9;transform:rotate(-4deg)}.egg:after{content:"♡";position:absolute;top:18px;left:0;right:0;font-size:35px;color:#f184a3}.egg span{position:absolute;top:63%;left:0;right:0;font-size:11px;letter-spacing:.12em;font-weight:700;color:#a34d68}
-.hint{font-size:.82rem;color:#ae8290}
-.card{background:#fffdfb;border:1px solid #f3dce3;border-radius:25px;padding:clamp(24px,5vw,42px);margin:24px 0;box-shadow:0 18px 55px #9e526010}.hidden{display:none}.show{animation:up .65s ease both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-h2{font:700 clamp(1.7rem,5vw,2.4rem) 'Playfair Display',serif;color:#783d56;margin:0 0 16px}.copy{line-height:1.9;color:#795f69;font-size:1rem}.copy p{margin:0 0 13px}.sign{font:600 1.3rem 'Playfair Display',serif;color:#b14f70;margin-top:20px}
-.promise{background:linear-gradient(120deg,#fff0d0,#ffe5ed);border:1px dashed #e8a9ba;text-align:center}.promise h2{margin-bottom:10px}.promise .copy{max-width:480px;margin:auto}
-.btn{border:0;border-radius:30px;background:#9e3d60;color:white;font:700 .95rem 'DM Sans';padding:14px 22px;cursor:pointer;box-shadow:0 8px 20px #9e3d6030}.btn:hover{background:#7f2e4d;transform:translateY(-2px)}
-.center{text-align:center}.footer{text-align:center;color:#b28b96;font-size:.76rem;margin-top:34px}
-#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}.heart{position:absolute;bottom:-30px;color:#ed91aa;animation:float 5s linear forwards}@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-@media(max-width:500px){.hero{padding-top:52px}.top{font-size:.62rem}.card{border-radius:20px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7f4">
+  <meta name="description" content="a tiny little note, made just for you ♡">
+  <title>just for you ♡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff8f5;
+      --ink: #563d48;
+      --muted: #927780;
+      --pink: #e98ca6;
+      --rose: #a94f6b;
+      --line: #f1dfe2;
+      --card: rgba(255, 253, 251, .88);
+      --shadow: 0 22px 65px rgba(126, 69, 89, .10);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse at 4% 4%, rgba(255, 213, 224, .82), transparent 34rem),
+        radial-gradient(ellipse at 100% 58%, rgba(255, 235, 198, .62), transparent 30rem),
+        var(--bg);
+    }
+
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid #d77d99; outline-offset: 5px; }
+    .page {
+      width: min(700px, 100%);
+      margin-inline: auto;
+      padding: max(22px, env(safe-area-inset-top)) 20px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #a47c88;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; }
+    .brand-heart {
+      display: grid;
+      width: 27px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--rose);
+      background: #ffe6ec;
+      font-size: 15px;
+    }
+    .top-pill {
+      padding: 8px 12px;
+      border: 1px solid #f0d8df;
+      border-radius: 999px;
+      background: rgba(255,255,255,.6);
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: clamp(62px, 12vh, 100px) 4px 36px;
+      text-align: center;
+    }
+    .eyebrow {
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 20px 0 18px;
+      color: #704052;
+      font: 700 clamp(3.25rem, 12vw, 5.7rem)/.98 var(--serif);
+      letter-spacing: -.065em;
+    }
+    h1 span { color: var(--pink); font-style: italic; }
+    .intro {
+      max-width: 430px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(14px, 3.8vw, 16px);
+      line-height: 1.85;
+    }
+
+    .egg-area {
+      position: relative;
+      display: grid;
+      width: 190px;
+      height: 210px;
+      margin: 28px auto 4px;
+      place-items: center;
+      isolation: isolate;
+    }
+    .egg-glow {
+      position: absolute;
+      z-index: -1;
+      width: 150px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffe5eb;
+      filter: blur(2px);
+      transition: transform .55s ease, opacity .55s ease;
+    }
+    .egg {
+      position: relative;
+      width: 116px;
+      height: 151px;
+      padding: 0;
+      border: 0;
+      border-radius: 51% 49% 48% 52% / 58% 58% 42% 42%;
+      background: linear-gradient(145deg, #fff 0 48%, #f1e9df 49% 100%);
+      box-shadow: inset 0 0 0 2px #eddfd6, 0 16px 30px rgba(126,72,86,.15);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+    }
+    .egg::before {
+      position: absolute;
+      top: 49%;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: #e8d8cc;
+      content: "";
+      transform: rotate(-5deg);
+    }
+    .egg::after {
+      position: absolute;
+      top: 16px;
+      right: 0;
+      left: 0;
+      color: #ed8ca7;
+      content: "♡";
+      font-size: 37px;
+      line-height: 1;
+    }
+    .egg-label {
+      position: absolute;
+      top: 66%;
+      right: 0;
+      left: 0;
+      color: #a9506d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+    .egg:hover { transform: translateY(-5px) rotate(-3deg); }
+    .egg:active { transform: scale(.95) rotate(3deg); }
+    .egg-area.open .egg { transform: translateY(-3px) rotate(7deg) scale(.94); }
+    .egg-area.open .egg-glow { transform: scale(1.3); opacity: .65; }
+    .sparkle {
+      position: absolute;
+      color: #e4a0b2;
+      animation: twinkle 2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .sparkle.one { top: 23px; left: 8px; }
+    .sparkle.two { right: 8px; bottom: 27px; animation-delay: .7s; }
+    .tap-hint { color: #ad8994; font-size: 12px; letter-spacing: .03em; }
+    .tap-hint strong { color: var(--rose); }
+
+    .content-card {
+      margin: 18px 0;
+      padding: clamp(25px, 6vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 27px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .hidden { display: none !important; }
+    .reveal { animation: rise .65s cubic-bezier(.2,.8,.2,1) both; }
+    h2 {
+      margin: 0 0 17px;
+      color: #754052;
+      font: 700 clamp(1.8rem, 7vw, 2.25rem)/1.12 var(--serif);
+      letter-spacing: -.03em;
+    }
+    .message {
+      color: #765e67;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .message p { margin: 0 0 13px; }
+    .message p:last-child { margin-bottom: 0; }
+    .sign {
+      margin-top: 20px;
+      color: #b25b78;
+      font: 600 19px var(--serif);
+    }
+
+    .promise {
+      position: relative;
+      overflow: hidden;
+      border-color: #f0d4d6;
+      background: linear-gradient(135deg, #fff0d2, #ffe5ec);
+    }
+    .promise::after {
+      position: absolute;
+      top: 8px;
+      right: 17px;
+      color: rgba(220, 137, 159, .28);
+      content: "♡";
+      font-size: 65px;
+      transform: rotate(14deg);
+      pointer-events: none;
+    }
+    .promise h2 { max-width: 360px; }
+    .promise .message { max-width: 460px; }
+    .ticket {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 10px 13px;
+      border: 1px dashed #d99aab;
+      border-radius: 12px;
+      color: #a64e6a;
+      background: rgba(255,255,255,.58);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .ending { padding: 22px 4px 5px; text-align: center; }
+    .ending p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .hug-button {
+      min-height: 48px;
+      padding: 14px 23px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: #a84c6a;
+      box-shadow: 0 9px 22px rgba(168,76,106,.2);
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hug-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(168,76,106,.25); }
+    .hug-button:active { transform: scale(.97); }
+    .hug-response { margin-top: 16px !important; color: var(--rose) !important; font-weight: 700; }
+    .footer {
+      padding-top: 30px;
+      color: #b4939d;
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    .float-layer { position: fixed; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+    .floaty {
+      position: absolute;
+      bottom: -35px;
+      color: #e99ab0;
+      animation: float-up var(--duration, 5s) linear forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes float-up {
+      to { opacity: 0; transform: translate3d(var(--drift, 20px), -110vh, 0) rotate(35deg); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes twinkle {
+      from { opacity: .25; transform: scale(.8); }
+      to { opacity: .95; transform: scale(1.2); }
+    }
+
+    @media (min-width: 650px) {
+      .page { padding-top: 30px; }
+      .hero { padding-top: 78px; }
+    }
+    @media (max-width: 380px) {
+      .page { padding-right: 16px; padding-left: 16px; }
+      .topbar { font-size: 9px; }
+      .content-card { border-radius: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div id="hearts"></div>
-<main>
-  <div class="top"><span>a little note for you</span><span class="tag">just us ♡</span></div>
-  <section class="hero">
-    <div class="eyebrow">for my favourite person</div>
-    <h1>You're not<br><em>a stranger.</em></h1>
-    <p class="sub">Not even a little. I may still have a thousand things to learn about you, but that doesn't make you any less precious to me.</p>
-    <button class="egg" id="egg" aria-label="Open my little note"><span>KINDER JOY ♡</span></button>
-    <div class="hint" id="hint">tap the little egg ♡</div>
-  </section>
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
 
-  <section class="card hidden" id="note">
-    <div class="eyebrow">from my heart</div>
-    <h2>I'm really sorry, love.</h2>
-    <div class="copy">
-      <p>I never meant that I don't know you well enough to care. I meant there's still so much about you I can't wait to discover.</p>
-      <p>You're already so important to me. I want to learn every little thing about you, make memories with you, and keep choosing to know you better.</p>
-      <p>I'm sorry my words made you feel like a stranger. You are anything but that. ♡</p>
-    </div>
-    <div class="sign">your person (hopefully still) ♡</div>
-  </section>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-heart">♡</span><span>a little page for you</span></div>
+      <span class="top-pill">made with love</span>
+    </header>
 
-  <section class="card promise hidden" id="promise">
-    <div class="eyebrow">a very serious promise</div>
-    <h2>Your Kinder Joy is waiting.</h2>
-    <p class="copy">When we meet IRL, I'm getting you a real Kinder Joy. Personally delivered. No website substitute. Pinky promise. ♡</p>
-  </section>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="eyebrow">hey, my favourite girl</div>
+      <h1 id="main-title">you're not<br><span>a stranger.</span></h1>
+      <p class="intro">i might still have lots to learn about you, but that doesn't mean you're not already so special to me.</p>
 
-  <section class="center hidden" id="end">
-    <button class="btn" id="hug">one tiny virtual hug?</button>
-    <p id="hugtext" class="hidden" style="color:#a64d6b;font-weight:700">hug sent. real one pending IRL. ♡</p>
-  </section>
-  <div class="footer">made with love, and a Kinder Joy promise ♡</div>
-</main>
-<script>
-const egg=document.getElementById('egg');
-egg.addEventListener('click',()=>{
-  ['note','promise','end'].forEach((id,i)=>setTimeout(()=>{const el=document.getElementById(id);el.classList.remove('hidden');el.classList.add('show')},i*180));
-  document.getElementById('hint').textContent='a little something, just for you ♡';
-  egg.disabled=true;egg.style.transform='scale(.9) rotate(7deg)';
-});
-document.getElementById('hug').addEventListener('click',()=>{
-  document.getElementById('hugtext').classList.remove('hidden');
-  for(let i=0;i<22;i++){const x=document.createElement('span');x.className='heart';x.textContent=i%2?'♡':'♥';x.style.left=Math.random()*100+'%';x.style.fontSize=(14+Math.random()*20)+'px';x.style.animationDuration=(3+Math.random()*3)+'s';document.getElementById('hearts').appendChild(x);setTimeout(()=>x.remove(),6500)}
-});
-</script>
+      <div class="egg-area" id="eggArea">
+        <span class="egg-glow" aria-hidden="true"></span>
+        <span class="sparkle one" aria-hidden="true">✦</span>
+        <span class="sparkle two" aria-hidden="true">✧</span>
+        <button class="egg" id="eggButton" type="button" aria-label="Tap the Kinder Joy egg to open your note">
+          <span class="egg-label">KINDER JOY ♡</span>
+        </button>
+      </div>
+      <div class="tap-hint" id="tapHint"><strong>tap the egg</strong> for a little note ♡</div>
+    </section>
+
+    <section class="content-card hidden" id="sorryCard" aria-live="polite">
+      <div class="eyebrow">just wanna say this</div>
+      <h2>i'm sorry, loml.</h2>
+      <div class="message">
+        <p>when i said i don't know you that well yet, i really didn't mean that you're a stranger to me.</p>
+        <p>i just meant there's still so much i wanna know about you. all your little things, your silly thoughts, everythinggg.</p>
+        <p>you're already so special to me, and i never want you to feel otherwise. i'm really sorry i made you feel that way. ♡</p>
+      </div>
+      <div class="sign">i adore you, silly ♡</div>
+    </section>
+
+    <section class="content-card promise hidden" id="promiseCard">
+      <div class="eyebrow">one thing i'm not forgetting</div>
+      <h2>your Kinder Joy is on meee.</h2>
+      <div class="message">
+        <p>when we meet IRL, i'm getting you a real one. no virtual Kinder Joy nonsense. i'll give it to you myself. promise. ♡</p>
+      </div>
+      <div class="ticket">♡ one Kinder Joy · for my girl</div>
+    </section>
+
+    <section class="ending hidden" id="ending">
+      <p>that's all, baby.<br>i hope this makes you smile a little. no pressure, okay? ♡</p>
+      <button class="hug-button" id="hugButton" type="button">sending you a biiig hug ♡</button>
+      <p class="hug-response hidden" id="hugResponse">HUG DELIVEREDDD. real one pending IRL ♡</p>
+    </section>
+
+    <footer class="footer">a tiny sorry from me to you · ♡</footer>
+  </main>
+
+  <script>
+    (() => {
+      const eggButton = document.getElementById("eggButton");
+      const eggArea = document.getElementById("eggArea");
+      const tapHint = document.getElementById("tapHint");
+      const floatLayer = document.getElementById("floatLayer");
+      let hasOpened = false;
+
+      function showSection(id, delay) {
+        window.setTimeout(() => {
+          const section = document.getElementById(id);
+          section.classList.remove("hidden");
+          section.classList.add("reveal");
+        }, delay);
+      }
+
+      function floatHearts(count) {
+        const symbols = ["♡", "♥", "✧", "✿"];
+        for (let i = 0; i < count; i += 1) {
+          const item = document.createElement("span");
+          item.className = "floaty";
+          item.textContent = symbols[i % symbols.length];
+          item.style.left = `${8 + Math.random() * 84}%`;
+          item.style.fontSize = `${13 + Math.random() * 17}px`;
+          item.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+          item.style.setProperty("--duration", `${4 + Math.random() * 3}s`);
+          floatLayer.appendChild(item);
+          window.setTimeout(() => item.remove(), 7500);
+        }
+      }
+
+      eggButton.addEventListener("click", () => {
+        if (hasOpened) return;
+        hasOpened = true;
+        eggButton.disabled = true;
+        eggArea.classList.add("open");
+        tapHint.textContent = "hehe, this one's just for you ♡";
+
+        showSection("sorryCard", 120);
+        showSection("promiseCard", 380);
+        showSection("ending", 640);
+        floatHearts(14);
+
+        window.setTimeout(() => {
+          document.getElementById("sorryCard").scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "center"
+          });
+        }, 250);
+      });
+
+      document.getElementById("hugButton").addEventListener("click", () => {
+        document.getElementById("hugResponse").classList.remove("hidden");
+        floatHearts(28);
+      });
+    })();
+  </script>
 </body>
 </html>
